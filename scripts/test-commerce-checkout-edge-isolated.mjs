@@ -4,11 +4,12 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const source=fs.readFileSync(new URL('../supabase/functions/stripe-checkout/index.ts',import.meta.url),'utf8').replace(/^import .*;$/gm,'');
 const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`,[userId,event,tier,requestId,attempt,prod,hold]=Array.from({length:7},(_,i)=>id(i+1));
-let serve,calls=[],providerCalls=[],kind='event',ex=1900000000;
+let serve,calls=[],providerCalls=[],kind='event',ex=1900000000,attachResult=true;
 const json=(status,body)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json'}});
 const context={Deno:{serve:fn=>serve=fn},Request,Response,crypto,console:{error:()=>{}},cors:{},json,env:()=>({supabaseUrl:'fixture',publishableKey:'fixture',secretKey:'fixture',stripeConnectKey:'fixture',appUrl:'https://test.invalid'}),authenticatedUser:async()=>({id:userId}),configuredStripeMode:()=>false,safeError:e=>e.message,
  serviceRpc:async(name,args)=>{calls.push({name,args});
   if(name==='app_stripe_checkout_prepare_ticket_category_r266')return {attempt_id:attempt,stripe_account_id:'acct_TEST',currency:'eur',amount_minor:4200,ticket_quantity:2,ticket_unit_amount_minor:2000,ticket_category_id:tier,buyer_service_fee_minor:200,seller_amount_minor:4000};
+  if(name==='app_kx_event_attach_attempt_v1')return attachResult;
   if(name==='app_kx_event_bind_attempt_mode_v1')return {expires_at:ex,session_id:null};
   if(name==='app_stripe_checkout_prepare_cart_internal_r83')return {attempt_id:attempt,stripe_account_id:'acct_TEST',currency:'eur',amount_minor:3990,items:[{name:'fixture',quantity:1,unit_amount_minor:3990}]};
   if(name==='app_kx_showcase_reserve_stock_v1')return {reservation_id:hold};
@@ -21,6 +22,8 @@ const call=body=>serve(new Request('https://test.invalid',{method:'POST',headers
 const valid={kind:'event_ticket',reference_id:event,ticket_category_id:tier,quantity:2,request_id:requestId};
 assert.equal((await call({...valid,ticket_category_id:'0'.repeat(36)})).status,400);assert.equal(calls.length,0);assert.equal(providerCalls.length,0);
 assert.equal((await call(valid)).status,200);assert.ok(calls.some(x=>x.name==='app_stripe_checkout_prepare_ticket_category_r266'&&x.args.p_category_id===tier));assert.ok(calls.some(x=>x.name==='app_kx_event_attach_attempt_v1'));assert.equal(providerCalls[0].form['metadata[ticket_category_id]'],tier);assert.equal(providerCalls[0].form.expires_at,String(ex));assert.equal(providerCalls[0].form['line_items[1][price_data][unit_amount]'],'100');
+for(const result of [false,null,{}]){attachResult=result;calls=[];providerCalls=[];const denied=await call(valid),body=await denied.json();assert.equal(denied.status,409);assert.equal(body.error,'event_ticket_authorization_changed');assert.equal(body.url,undefined);assert.equal(body.session_id,undefined);assert.equal(providerCalls.length,1);assert.ok(calls.some(x=>x.name==='app_kx_event_attach_attempt_v1'&&x.args.p_session_id==='cs_test_fixture'));}
+attachResult=true;
 kind='stock';calls=[];providerCalls=[];assert.equal((await call({kind:'showcase_cart',items:[{product_id:prod,quantity:1}],request_id:requestId})).status,200);assert.ok(calls.some(x=>x.name==='app_kx_showcase_begin_stock_checkout_v1'));assert.equal(providerCalls[0].form['metadata[kx_stock_hold_id]'],hold);assert.equal(providerCalls[0].form.expires_at,String(ex));assert.ok(calls.some(x=>x.name==='app_stripe_attempt_attach_internal_v259'));
 console.log('PASS isolated real Edge request handler with exact Event category UUID and Showcase stock reservation; zero network/payment');
 const webhookSource=fs.readFileSync(new URL('../supabase/functions/stripe-webhook/index.ts',import.meta.url),'utf8').replace(/^import .*;$/gm,'');

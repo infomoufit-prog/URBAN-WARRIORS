@@ -1,0 +1,495 @@
+-- isolated synthetic schema. Exact reviewed payment/checkout consumer bodies and guard functions; no external provider or real data.
+create role anon;
+create role authenticated;
+create role service_role;
+create schema auth;
+create schema kombax_commercial;
+create schema kombax_payments;
+create schema kombax_marketplace;
+create schema kombax_compliance;
+create schema kx_event_publication_private;
+create schema kx_free_event_private;
+create table auth.users(id uuid primary key,email text);
+create table public.perfiles(id uuid primary key,fixture_adult boolean);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('kx.uid',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select jsonb_build_object('aal',current_setting('kx.aal',true))$$;
+create function kx_event_publication_private.session_live() returns boolean language sql stable as $$select current_setting('kx.live',true)='true'$$;
+create function kx_event_publication_private.owner_actor(a uuid) returns boolean language sql stable as $$select a='00000000-0000-4000-8000-000000000001' and current_setting('kx.owner',true)='true'$$;
+create function public.app_kombax_es_platform_admin_v055() returns boolean language sql stable as $$select current_setting('kx.admin',true)='true'$$;
+create function public.app_kombax_evento_puede_gestionar_v160(e uuid) returns boolean language sql stable as $$select current_setting('kx.manage',true)='true'$$;
+create table public.clubes(id uuid primary key,nombre text,activo boolean,fixture_plan text);
+create table public.perfiles_kombax_directos(id uuid primary key,tipo text,estado text,verificacion_estado text,workflow_estado text,moderacion_estado text,nombre_publico text,fixture_plan text);
+create table public.kombax_solicitudes_alta(id uuid primary key,tipo text,club_id uuid,estado text);
+create table public.kombax_showcase_marcas(id uuid primary key,perfil_directo_id uuid,sujeto_tipo text,club_id uuid,estado text,verificada boolean,nombre text,creado_en timestamptz default now());
+create table public.kombax_showcase_elementos(id uuid primary key,marca_id uuid,estado text,commerce_enabled boolean,precio_venta numeric,stock integer,fulfillment text,nombre text);
+create table public.cuotas(id uuid primary key,concepto text,estado text,importe numeric,club_id uuid,metodo_pago text,actualizado_en timestamptz);
+create table public.kombax_eventos_publicos(id uuid primary key,creador_tipo text,creador_club_id uuid,creador_perfil_directo_id uuid,organizador_nombre text,nombre text,estado text,visibilidad text,publicado_en timestamptz,fecha_inicio timestamptz,fecha_fin timestamptz,ticketing_enabled boolean,ticketing_mode text,ticket_capacity integer,ticket_price_minor integer,ticket_limit_per_order integer,ticket_currency text,tickets_abren_en timestamptz,tickets_cierran_en timestamptz,tickets_url text,aforo integer);
+create table public.kombax_event_visibility_v236(event_id uuid,mode text);
+create table public.kombax_event_ticket_categories_r265(id uuid primary key,event_id uuid,is_active boolean,checkout_enabled boolean,unit_price_minor integer,capacity integer,label text,color text,entry_point text,instructions text,description text);
+create table kombax_commercial.plan_pricing_r64(plan_code text primary key,active boolean,platform_fee_percent numeric);
+create table kombax_commercial.runtime_config_r64(config_key text primary key,value jsonb);
+insert into kombax_commercial.runtime_config_r64 values('large_event_threshold','1000'),('ticketing_activation_tiers','{"50":1000,"100":2000}');
+create table kombax_commercial.service_access(id uuid primary key default gen_random_uuid(),subject_type text,subject_id uuid,service_code text,status text,review_note text);
+create table kombax_commercial.entitlements_r64(id uuid primary key default gen_random_uuid(),subject_type text,subject_id uuid,entitlement_code text,status text,scope_id uuid,starts_at timestamptz,ends_at timestamptz);
+create table kombax_commercial.event_contract_documents(policy_code text,version text,title text,body text,legal_review_status text,status text,required_for_ticketing boolean);
+create table kombax_commercial.event_contract_acceptances(event_id uuid,organizer_subject_type text,organizer_subject_id uuid,policy_code text,policy_version text);
+create table kombax_compliance.organizer_verifications(subject_type text,subject_id uuid,verification_status text,review_note text,verified_at timestamptz);
+create table kombax_compliance.event_profiles(event_id uuid,compliance_status text,event_change_status text,cancellation_policy text,refund_policy text,venue_confirmed boolean,capacity_confirmed boolean,permits_required boolean,permits_status text,insurance_required boolean,insurance_status text);
+create table kombax_payments.connected_accounts(id uuid primary key,subject_type text,subject_id uuid,status text,charges_enabled boolean,payouts_enabled boolean,configuration_compatible boolean,charge_model text,stripe_account_id text);
+create table kombax_payments.showcase_orders(id uuid primary key default gen_random_uuid(),order_number text,buyer_user_id uuid,seller_provider_id uuid,seller_name text,buyer_email text,amount_total_minor integer,currency text);
+create table kombax_payments.showcase_order_items(order_id uuid,product_id uuid,product_name text,quantity integer,unit_amount_minor integer);
+create table kombax_payments.showcase_order_history(order_id uuid,to_status text,actor_user_id uuid,source text);
+create table kombax_payments.event_ticket_orders(id uuid primary key default gen_random_uuid(),order_number text,buyer_user_id uuid,event_id uuid,seller_subject_type text,seller_subject_id uuid,seller_name text,quantity integer,unit_amount_minor integer,amount_total_minor integer,buyer_service_fee_minor integer,checkout_total_minor integer,currency text,buyer_email text,status text not null default 'pending_payment',expires_at timestamptz not null default (now()+interval '35 minutes'),stripe_checkout_session_id text,stripe_payment_intent_id text,ticket_category_id uuid,ticket_tier_name text,ticket_tier_color text,ticket_tier_entry_point text,ticket_tier_instructions text,ticket_tier_description text,updated_at timestamptz default now());
+create table kombax_payments.event_ticket_order_history(order_id uuid,to_status text,actor_user_id uuid,source text);
+create table kombax_payments.payment_attempts(id uuid primary key default gen_random_uuid(),request_id uuid,kind text,actor_user_id uuid,connected_account_id uuid,club_id uuid,cuota_id uuid,order_id uuid,event_ticket_order_id uuid,amount_minor integer,seller_amount_minor integer,buyer_service_fee_minor integer,platform_percentage_fee_minor integer,platform_fee_minor integer,currency text,metadata jsonb,status text not null default 'created',stripe_checkout_session_id text,stripe_payment_intent_id text,stripe_checkout_expires_at bigint,stripe_livemode boolean,updated_at timestamptz default now(),unique(actor_user_id,request_id));
+create table kx_free_event_private.settings(event_id uuid primary key,enabled boolean);
+create table kx_free_event_private.admissions(event_id uuid,status text);
+create function kombax_commercial.active_plan_r64(t text,s uuid) returns text language sql stable as $$select case t when 'club' then (select fixture_plan from public.clubes where id=s) when 'direct_profile' then (select fixture_plan from public.perfiles_kombax_directos where id=s) end$$;
+create function kombax_marketplace.checkout_adult_status_r629(a uuid) returns jsonb language sql stable as $$select jsonb_build_object('eligible',fixture_adult,'status',case when fixture_adult then 'adult' else 'minor' end) from public.perfiles where id=a$$;
+create function kombax_compliance.commercial_age_status_r63(a uuid) returns jsonb language sql stable as $$select jsonb_build_object('minor',not fixture_adult) from public.perfiles where id=a$$;
+create function kombax_commercial.ticket_buyer_fee_minor_r64() returns integer language sql stable as $$select 0$$;
+create function kombax_payments.resolve_fee_minor(k text,f integer,t text,s uuid) returns integer language sql stable as $$select case when k='event_ticket' then f/50 else 0 end$$;
+create function kombax_payments.can_pay_fee(a uuid,q uuid) returns boolean language sql stable as $$select true$$;
+create function kombax_commercial.provider_commerce_allowed_r64(p uuid) returns boolean language sql stable as $$select true$$;
+create function public.app_kombax_event_ticketing_mutate_r6253_pre_commercial_r628(p_event_id uuid,p_payload jsonb,p_request_id uuid) returns jsonb language plpgsql as $$begin update public.kombax_eventos_publicos set ticketing_mode=p_payload->>'mode',ticketing_enabled=(p_payload->>'mode')='kombax' where id=p_event_id;return jsonb_build_object('ok',true);end$$;
+create function kx_event_publication_private.owner_live() returns boolean language sql stable security definer set search_path='' as $fixture$
+ select coalesce(kx_event_publication_private.session_live() and auth.jwt()->>'aal'='aal2' and kx_event_publication_private.owner_actor(auth.uid()) and public.app_kombax_es_platform_admin_v055(),false)
+$fixture$;
+
+create function kombax_commercial.entitlement_active_r64(p_subject_type text,p_subject_id uuid,p_code text,p_scope_id uuid) returns boolean language sql stable security definer set search_path='' as $fixture$
+  select exists(
+    select 1 from kombax_commercial.entitlements_r64 e
+    where e.subject_type=p_subject_type and e.subject_id=p_subject_id and e.entitlement_code=p_code and e.status='active'
+      and (e.starts_at is null or e.starts_at<=now()) and (e.ends_at is null or e.ends_at>now())
+      and (p_scope_id is null or e.scope_id is null or e.scope_id=p_scope_id)
+  );
+$fixture$;
+
+create function kombax_payments.event_seller_r625(p_event uuid) returns jsonb language plpgsql stable security definer set search_path='' as $fixture$
+declare e public.kombax_eventos_publicos;d public.perfiles_kombax_directos;m public.kombax_showcase_marcas;v_type text;v_id uuid;v_name text;
+begin
+  select * into strict e from public.kombax_eventos_publicos where id=p_event;
+  if e.creador_tipo='club' then
+    v_type:='club';v_id:=e.creador_club_id;
+    select c.nombre into v_name from public.clubes c where c.id=v_id;
+  elsif e.creador_tipo='perfil_directo' then
+    select * into strict d from public.perfiles_kombax_directos where id=e.creador_perfil_directo_id and estado='activo' and verificacion_estado='verificado';
+    v_name:=d.nombre_publico;
+    if d.tipo='federacion' then
+      v_type:='federation';v_id:=d.id;
+    elsif d.tipo='marca' then
+      select * into m from public.kombax_showcase_marcas where perfil_directo_id=d.id and estado='publicada' order by creado_en limit 1;
+      if m.id is null then raise exception 'EVENT_BRAND_SHOWCASE_PROVIDER_REQUIRED'; end if;
+      v_type:='showcase_provider';v_id:=m.id;v_name:=m.nombre;
+    elsif d.tipo in('profesional','competidor') then
+      v_type:='event_organizer';v_id:=d.id;
+    else
+      raise exception 'EVENT_SELLER_PROFILE_NOT_SUPPORTED';
+    end if;
+  else
+    raise exception 'EVENT_SELLER_NOT_RESOLVED';
+  end if;
+  return jsonb_build_object('subject_type',v_type,'subject_id',v_id,'seller_name',coalesce(nullif(e.organizador_nombre,''),v_name,'KOMBAX Event'));
+end $fixture$;
+
+create function kombax_commercial.seller_plan_r64(p_subject_type text,p_subject_id uuid) returns text language plpgsql stable security definer set search_path='' as $fixture$
+declare v_provider public.kombax_showcase_marcas;v_plan text;
+begin
+  if p_subject_type='club' then return kombax_commercial.active_plan_r64('club',p_subject_id); end if;
+  if p_subject_type in('federation','event_organizer') then return kombax_commercial.active_plan_r64('direct_profile',p_subject_id); end if;
+  if p_subject_type='showcase_provider' then
+    select * into v_provider from public.kombax_showcase_marcas where id=p_subject_id;
+    if not found then return null; end if;
+    if v_provider.sujeto_tipo='club' and v_provider.club_id is not null then
+      return kombax_commercial.active_plan_r64('club',v_provider.club_id);
+    elsif v_provider.perfil_directo_id is not null then
+      return kombax_commercial.active_plan_r64('direct_profile',v_provider.perfil_directo_id);
+    end if;
+  end if;
+  return null;
+end $fixture$;
+
+create function kombax_commercial.event_contracts_ready_r628(p_event_id uuid) returns boolean language sql stable security definer set search_path='' as $fixture$
+  with seller as (select kombax_payments.event_seller_r625(p_event_id) s)
+  select not exists(
+    select 1 from kombax_commercial.event_contract_documents p,seller
+    where p.status='active' and p.required_for_ticketing
+      and not exists(select 1 from kombax_commercial.event_contract_acceptances a where a.event_id=p_event_id and a.organizer_subject_type=seller.s->>'subject_type' and a.organizer_subject_id=(seller.s->>'subject_id')::uuid and a.policy_code=p.policy_code and a.policy_version=p.version)
+  );
+$fixture$;
+
+create function kombax_commercial.ticketing_activation_quote_r643(p_capacity integer) returns jsonb language plpgsql stable security definer set search_path='' as $fixture$
+declare v jsonb;v_price integer;v_limit integer;
+begin
+  select value into v from kombax_commercial.runtime_config_r64 where config_key='ticketing_activation_tiers';
+  if p_capacity is null or p_capacity<=0 then return jsonb_build_object('capacity',p_capacity,'tier_limit',null,'price_minor',null,'large_event',false); end if;
+  if p_capacity<=50 then v_limit:=50; elsif p_capacity<=100 then v_limit:=100; elsif p_capacity<=200 then v_limit:=200; elsif p_capacity<=500 then v_limit:=500; elsif p_capacity<=1000 then v_limit:=1000; else return jsonb_build_object('capacity',p_capacity,'tier_limit',null,'price_minor',null,'large_event',true); end if;
+  v_price:=nullif(v->>v_limit::text,'')::integer;
+  return jsonb_build_object('capacity',p_capacity,'tier_limit',v_limit,'price_minor',v_price,'large_event',false);
+end $fixture$;
+
+create function kombax_compliance.organizer_status_r630(p_event_id uuid) returns jsonb language plpgsql stable security definer set search_path='' as $fixture$
+declare
+  v_seller jsonb; v_explicit kombax_compliance.organizer_verifications;
+  v_verified boolean:=false; v_source text:='unverified'; v_name text; v_status text:='unverified';
+begin
+  v_seller:=kombax_payments.event_seller_r625(p_event_id);
+  v_name:=v_seller->>'seller_name';
+  select * into v_explicit from kombax_compliance.organizer_verifications
+   where subject_type=v_seller->>'subject_type' and subject_id=(v_seller->>'subject_id')::uuid;
+  if v_explicit.subject_id is not null then
+    if v_explicit.verification_status in ('suspended','rejected','review','pending') then
+      return jsonb_build_object('verified',false,'status',v_explicit.verification_status,'source','explicit','subject_type',v_seller->>'subject_type','subject_id',v_seller->>'subject_id','name',v_name,'review_note',v_explicit.review_note);
+    elsif v_explicit.verification_status='verified' then
+      return jsonb_build_object('verified',true,'status','verified','source','explicit','subject_type',v_seller->>'subject_type','subject_id',v_seller->>'subject_id','name',v_name,'verified_at',v_explicit.verified_at);
+    end if;
+  end if;
+  if v_seller->>'subject_type'='club' then
+    select exists(select 1 from public.kombax_solicitudes_alta s where s.tipo='club' and s.club_id=(v_seller->>'subject_id')::uuid and s.estado='verified') into v_verified;
+    v_source:='verified_club_identity';
+  elsif v_seller->>'subject_type' in ('federation','event_organizer') then
+    select exists(select 1 from public.perfiles_kombax_directos d where d.id=(v_seller->>'subject_id')::uuid and d.estado='activo' and d.verificacion_estado='verificado' and d.workflow_estado in('verified','limited')) into v_verified;
+    v_source:='verified_direct_profile';
+  elsif v_seller->>'subject_type'='showcase_provider' then
+    select exists(select 1 from public.kombax_showcase_marcas m where m.id=(v_seller->>'subject_id')::uuid and m.verificada and m.estado='publicada') into v_verified;
+    v_source:='verified_showcase_provider';
+  end if;
+  v_status:=case when v_verified then 'verified' else 'unverified' end;
+  return jsonb_build_object('verified',v_verified,'status',v_status,'source',v_source,'subject_type',v_seller->>'subject_type','subject_id',v_seller->>'subject_id','name',v_name,'meaning','La verificación se refiere a identidad/estatus del organizador y no garantiza la celebración o ausencia de riesgos del evento.');
+exception when others then
+  return jsonb_build_object('verified',false,'status','unverified','source','seller_resolution_failed','reason',sqlerrm);
+end $fixture$;
+
+create function kombax_compliance.event_compliance_ready_r630(p_event_id uuid) returns boolean language sql stable security definer set search_path='' as $fixture$
+  select exists(
+    select 1 from public.kombax_eventos_publicos e
+    join kombax_compliance.event_profiles p on p.event_id=e.id
+    where e.id=p_event_id
+      and e.estado<>'cancelado'
+      and p.compliance_status='complete'
+      and p.event_change_status='normal'
+      and char_length(btrim(coalesce(p.cancellation_policy,'')))>=8
+      and char_length(btrim(coalesce(p.refund_policy,'')))>=8
+      and p.venue_confirmed and p.capacity_confirmed
+      and (not p.permits_required or p.permits_status in('provided','verified'))
+      and (not p.insurance_required or p.insurance_status in('provided','verified'))
+  );
+$fixture$;
+
+create function public.app_kombax_checkout_adult_gate_r629(p_actor_id uuid,p_kind text) returns jsonb language plpgsql  security definer set search_path='' as $fixture$
+declare v jsonb;v_status text;
+begin
+  if p_kind not in ('showcase_order','event_ticket') then return jsonb_build_object('ok',true,'applicable',false); end if;
+  v:=kombax_marketplace.checkout_adult_status_r629(p_actor_id);
+  if coalesce((v->>'eligible')::boolean,false) then return v||jsonb_build_object('ok',true,'applicable',true); end if;
+  v_status:=coalesce(v->>'status','age_unverified');
+  if v_status='minor' then raise exception 'KOMBAX_PURCHASE_ADULT_REQUIRED';
+  elsif v_status='age_conflict' then raise exception 'KOMBAX_PURCHASE_AGE_DATA_CONFLICT';
+  elsif v_status='profile_required' then raise exception 'KOMBAX_PROFILE_REQUIRED';
+  else raise exception 'KOMBAX_PURCHASE_AGE_VERIFICATION_REQUIRED'; end if;
+end;
+$fixture$;
+
+create function kx_free_event_private.ready(p_event uuid) returns boolean language sql stable security definer set search_path='' as $fixture$
+ select exists(select 1 from public.kombax_eventos_publicos e
+ where e.id=p_event and e.estado in ('publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','en_curso') and e.visibilidad='publico'
+ and e.publicado_en<=now() and e.fecha_inicio is not null and coalesce(e.fecha_fin,e.fecha_inicio+interval '1 day')>now()
+ and not e.ticketing_enabled and e.ticketing_mode='none' and nullif(btrim(coalesce(e.tickets_url,'')),'') is null
+ and e.aforo>0 and coalesce((select v.mode from public.kombax_event_visibility_v236 v where v.event_id=e.id),'public')='public'
+ and coalesce((kombax_compliance.organizer_status_r630(e.id)->>'verified')::boolean,false)
+ and kombax_compliance.event_compliance_ready_r630(e.id)
+ and not exists(select 1 from kombax_payments.event_ticket_orders o where o.event_id=e.id))
+$fixture$;
+
+create function kx_free_event_private.guard_event() returns trigger language plpgsql  security definer set search_path='' as $fixture$
+declare n integer;
+begin
+ if not exists(select 1 from kx_free_event_private.settings where event_id=new.id) then return new;end if;
+ select count(*) into n from kx_free_event_private.admissions where event_id=new.id and status in ('active','used');
+ if (new.ticketing_enabled or new.ticketing_mode<>'none' or nullif(btrim(coalesce(new.tickets_url,'')),'') is not null) and (n>0 or exists(select 1 from kx_free_event_private.settings where event_id=new.id and enabled)) then raise exception 'FREE_EVENT_SEPARATE_INVENTORY';end if;
+ if n>0 and (new.aforo is null or new.aforo<n) then raise exception 'FREE_CAPACITY_RESERVED';end if;
+ return new;
+end $fixture$;
+
+CREATE OR REPLACE FUNCTION kombax_commercial.event_ticketing_active_r628(p_event_id uuid)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare v_seller jsonb;v_plan text;
+begin
+  v_seller:=kombax_payments.event_seller_r625(p_event_id);
+  v_plan:=kombax_commercial.seller_plan_r64(v_seller->>'subject_type',(v_seller->>'subject_id')::uuid);
+  if v_plan in('enterprise','brand_enterprise') then return true; end if;
+  return exists(select 1 from kombax_commercial.service_access a where a.subject_type='event' and a.subject_id=p_event_id and a.service_code='events_ticketing' and a.status='active')
+    or kombax_commercial.entitlement_active_r64('event',p_event_id,'EVENT_TICKETING',p_event_id);
+end $function$;
+create function public.app_event_ticket_checkout_gate_r628(p_actor_id uuid,p_event_id uuid) returns jsonb language plpgsql  security definer set search_path='' as $fixture$
+declare e public.kombax_eventos_publicos;v_seller jsonb;v_account kombax_payments.connected_accounts;v_age jsonb;
+begin
+  if p_actor_id is null or not exists(select 1 from public.perfiles p where p.id=p_actor_id) then raise exception 'BUYER_REQUIRED'; end if;
+  v_age:=kombax_compliance.commercial_age_status_r63(p_actor_id);
+  if coalesce((v_age->>'minor')::boolean,false) then raise exception 'KOMBAX_PURCHASE_REQUIRES_18_PLUS'; end if;
+  select * into strict e from public.kombax_eventos_publicos where id=p_event_id;
+  if e.estado='cancelado' then raise exception 'EVENT_CANCELLED'; end if;
+  if not e.ticketing_enabled or e.ticketing_mode<>'kombax' then raise exception 'EVENT_KOMBAX_TICKETING_NOT_ENABLED'; end if;
+  if not kombax_commercial.event_ticketing_active_r628(p_event_id) then raise exception 'EVENT_TICKETING_ADDON_REQUIRED'; end if;
+  if not kombax_commercial.event_contracts_ready_r628(p_event_id) then raise exception 'EVENT_TICKETING_CONTRACTS_REQUIRED'; end if;
+  v_seller:=kombax_payments.event_seller_r625(p_event_id);
+  select * into v_account from kombax_payments.connected_accounts a where a.subject_type=v_seller->>'subject_type' and a.subject_id=(v_seller->>'subject_id')::uuid;
+  if v_account.id is null or v_account.status<>'active' or not v_account.charges_enabled or not v_account.payouts_enabled then raise exception 'EVENT_SELLER_STRIPE_NOT_READY'; end if;
+  return jsonb_build_object('ok',true,'event_id',p_event_id,'seller_subject_type',v_seller->>'subject_type','seller_subject_id',v_seller->>'subject_id','age_status',v_age);
+end $fixture$;
+
+CREATE OR REPLACE FUNCTION public.app_kombax_event_commercial_status_r628(p_event_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare v_uid uuid:=auth.uid();v_access kombax_commercial.service_access;v_seller jsonb;v_contracts jsonb;v_account kombax_payments.connected_accounts;v_plan text;v_plan_row kombax_commercial.plan_pricing_r64;v_active boolean:=false;v_included boolean:=false;v_status text;v_capacity integer;v_quote jsonb;v_tiers jsonb;
+begin
+  if v_uid is null or not public.app_kombax_evento_puede_gestionar_v160(p_event_id) then raise exception 'EVENT_MANAGE_REQUIRED'; end if;
+  select ticket_capacity into v_capacity from public.kombax_eventos_publicos where id=p_event_id;
+  select * into v_access from kombax_commercial.service_access where subject_type='event' and subject_id=p_event_id and service_code='events_ticketing';
+  v_seller:=kombax_payments.event_seller_r625(p_event_id);
+  v_plan:=kombax_commercial.seller_plan_r64(v_seller->>'subject_type',(v_seller->>'subject_id')::uuid);
+  select * into v_plan_row from kombax_commercial.plan_pricing_r64 p where p.plan_code=v_plan and p.active;
+  v_included:=v_plan in('enterprise','brand_enterprise');
+  v_active:=kombax_commercial.event_ticketing_active_r628(p_event_id);
+  v_status:=case when v_active then 'active' else coalesce(v_access.status,'not_requested') end;
+  v_quote:=kombax_commercial.ticketing_activation_quote_r643(v_capacity);
+  select value into v_tiers from kombax_commercial.runtime_config_r64 where config_key='ticketing_activation_tiers';
+  select * into v_account from kombax_payments.connected_accounts a where a.subject_type=v_seller->>'subject_type' and a.subject_id=(v_seller->>'subject_id')::uuid;
+  select coalesce(jsonb_agg(jsonb_build_object('code',p.policy_code,'version',p.version,'title',p.title,'body',p.body,'legal_review_status',p.legal_review_status,'accepted',exists(select 1 from kombax_commercial.event_contract_acceptances a where a.event_id=p_event_id and a.organizer_subject_type=v_seller->>'subject_type' and a.organizer_subject_id=(v_seller->>'subject_id')::uuid and a.policy_code=p.policy_code and a.policy_version=p.version)) order by p.policy_code),'[]'::jsonb) into v_contracts from kombax_commercial.event_contract_documents p where p.status='active' and p.required_for_ticketing;
+  return jsonb_build_object('events_publish',jsonb_build_object('status','active','service_class','core','pricing_status','included'),'events_ticketing',jsonb_build_object('status',v_status,'service_class','addon','pricing_status','capacity_activation','buyer_fee_minor',0,'buyer_fee_payer',null,'included_by_plan',v_included,'activation_tiers',coalesce(v_tiers,'{}'::jsonb),'activation_quote',v_quote,'platform_fee_percent',coalesce(v_plan_row.platform_fee_percent,case when v_plan in('enterprise','brand_enterprise') then 0 else 1.5 end),'plan_code',v_plan,'request_id',v_access.id,'review_note',v_access.review_note),'contracts',v_contracts,'contracts_ready',kombax_commercial.event_contracts_ready_r628(p_event_id),'seller_subject_type',v_seller->>'subject_type','seller_subject_id',v_seller->>'subject_id','stripe_ready',coalesce(v_account.status='active' and v_account.charges_enabled and v_account.payouts_enabled,false));
+end $function$;
+CREATE OR REPLACE FUNCTION public.app_kx_event_attach_attempt_v1(p_attempt_id uuid, p_actor_id uuid, p_stripe_account text, p_livemode boolean, p_session_id text, p_payment_intent_id text, p_expires_at bigint)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare a kombax_payments.payment_attempts; o kombax_payments.event_ticket_orders;
+begin
+ if p_livemode is null or p_actor_id is null or p_expires_at is null or coalesce(p_session_id,'') !~ '^cs_[A-Za-z0-9_]+$' or (p_payment_intent_id is not null and p_payment_intent_id !~ '^pi_[A-Za-z0-9_]+$') then raise exception 'EVENT_ATTACH_INVALID';end if;
+ select * into a from kombax_payments.payment_attempts where id=p_attempt_id and kind='event_ticket' and actor_user_id=p_actor_id for update;
+ if not found or a.stripe_livemode is distinct from p_livemode then raise exception 'EVENT_ATTACH_MODE_MISMATCH';end if;
+ select * into strict o from kombax_payments.event_ticket_orders where id=a.event_ticket_order_id for update;
+ if o.buyer_user_id is distinct from p_actor_id or not exists(select 1 from kombax_payments.connected_accounts c where c.id=a.connected_account_id and c.stripe_account_id=p_stripe_account and c.subject_type=o.seller_subject_type and c.subject_id=o.seller_subject_id and c.charge_model='direct') then raise exception 'EVENT_ATTACH_ACCOUNT_MISMATCH';end if;
+ if a.stripe_checkout_session_id is not null then
+   if a.stripe_checkout_session_id is distinct from p_session_id or o.stripe_checkout_session_id is distinct from p_session_id or a.stripe_checkout_expires_at is distinct from p_expires_at or
+    (p_payment_intent_id is not null and a.stripe_payment_intent_id is not null and p_payment_intent_id<>a.stripe_payment_intent_id) or o.stripe_payment_intent_id is distinct from a.stripe_payment_intent_id then raise exception 'EVENT_ATTACH_REFERENCE_CONFLICT';end if;
+   -- Existing session lookup never replaces, clears, or reopens settlement.
+   return true;
+ end if;
+ if a.status<>'created' or o.status<>'pending_payment' or o.stripe_checkout_session_id is not null or a.stripe_payment_intent_id is not null or o.stripe_payment_intent_id is not null or p_expires_at<>floor(extract(epoch from o.expires_at))::bigint then raise exception 'EVENT_ATTACH_RESERVATION_MISMATCH';end if;
+ update kombax_payments.payment_attempts set stripe_checkout_session_id=p_session_id,stripe_payment_intent_id=p_payment_intent_id,stripe_checkout_expires_at=p_expires_at,status='checkout_created',updated_at=now() where id=a.id;
+ update kombax_payments.event_ticket_orders set stripe_checkout_session_id=p_session_id,stripe_payment_intent_id=p_payment_intent_id,updated_at=now() where id=o.id;
+ return true;
+end $function$;
+CREATE OR REPLACE FUNCTION public.app_kx_event_bind_attempt_mode_v1(p_attempt_id uuid, p_actor_id uuid, p_event_id uuid, p_category_id uuid, p_quantity integer, p_stripe_account text, p_livemode boolean)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare a kombax_payments.payment_attempts; o kombax_payments.event_ticket_orders; expiry bigint;
+begin
+ if p_livemode is null or p_actor_id is null or p_attempt_id is null or p_event_id is null or p_quantity is null or p_quantity not between 1 and 20 or coalesce(p_stripe_account,'') !~ '^acct_[A-Za-z0-9]+$' then raise exception 'EVENT_MODE_REQUIRED';end if;
+ select * into a from kombax_payments.payment_attempts where id=p_attempt_id and kind='event_ticket' and actor_user_id=p_actor_id for update;
+ if not found or a.event_ticket_order_id is null or a.cuota_id is not null or a.order_id is not null then raise exception 'EVENT_MODE_ATTEMPT_MISMATCH';end if;
+ select * into o from kombax_payments.event_ticket_orders where id=a.event_ticket_order_id for update;
+ if not found or o.event_id is distinct from p_event_id or o.buyer_user_id is distinct from p_actor_id or o.ticket_category_id is distinct from p_category_id or o.quantity is distinct from p_quantity
+   or a.currency is distinct from o.currency or upper(a.currency)<>'EUR' or a.amount_minor is distinct from o.checkout_total_minor or a.amount_minor<=0
+   or a.seller_amount_minor is distinct from o.amount_total_minor or a.buyer_service_fee_minor is distinct from o.buyer_service_fee_minor
+   or o.amount_total_minor<>o.unit_amount_minor::bigint*o.quantity or o.checkout_total_minor<>o.amount_total_minor::bigint+o.buyer_service_fee_minor
+   or not exists(select 1 from kombax_payments.connected_accounts c where c.id=a.connected_account_id and c.subject_type=o.seller_subject_type and c.subject_id=o.seller_subject_id and c.stripe_account_id=p_stripe_account and c.charge_model='direct') then raise exception 'EVENT_MODE_ATTEMPT_MISMATCH';end if;
+ if a.stripe_livemode is not null and a.stripe_livemode is distinct from p_livemode then raise exception 'EVENT_MODE_CHANGED';end if;
+ if a.stripe_livemode is null and (a.stripe_checkout_session_id is not null or a.stripe_payment_intent_id is not null or o.stripe_checkout_session_id is not null or o.stripe_payment_intent_id is not null) then raise exception 'EVENT_LEGACY_MODE_REVIEW_REQUIRED';end if;
+ if a.stripe_checkout_session_id is not null then
+   if a.stripe_checkout_expires_at is null or o.stripe_checkout_session_id is distinct from a.stripe_checkout_session_id then raise exception 'EVENT_SESSION_REVIEW_REQUIRED';end if;
+   expiry:=a.stripe_checkout_expires_at;
+ else
+   if o.status<>'pending_payment' or a.status<>'created' or o.stripe_checkout_session_id is not null or a.stripe_payment_intent_id is not null or o.stripe_payment_intent_id is not null then raise exception 'EVENT_SESSION_REVIEW_REQUIRED';end if;
+   expiry:=floor(extract(epoch from o.expires_at))::bigint;
+   if expiry<floor(extract(epoch from now()))::bigint+1800 then raise exception 'EVENT_RESERVATION_EXPIRES_TOO_SOON';end if;
+ end if;
+ if a.stripe_livemode is null then update kombax_payments.payment_attempts set stripe_livemode=p_livemode where id=a.id;end if;
+ return jsonb_build_object('ok',true,'expires_at',expiry,'session_id',a.stripe_checkout_session_id);
+end $function$;
+CREATE OR REPLACE FUNCTION public.app_stripe_checkout_prepare_internal_v259(p_actor_id uuid, p_kind text, p_reference_id uuid, p_quantity integer, p_request_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_attempt kombax_payments.payment_attempts;v_account kombax_payments.connected_accounts;v_fee public.cuotas;v_item public.kombax_showcase_elementos;
+  v_provider public.kombax_showcase_marcas;v_order kombax_payments.showcase_orders;v_ticket_order kombax_payments.event_ticket_orders;
+  v_event public.kombax_eventos_publicos;v_seller jsonb;v_amount int;v_face int;v_platform_pct int;v_buyer_fee int;v_total_platform int;
+  v_qty int:=greatest(1,least(coalesce(p_quantity,1),100));v_name text;v_seller_name text;v_reserved int:=0;v_collect_shipping boolean:=false;
+begin
+  select * into v_attempt from kombax_payments.payment_attempts where actor_user_id=p_actor_id and request_id=p_request_id;
+  if found then
+    if v_attempt.kind<>p_kind
+      or (p_kind='club_fee' and v_attempt.cuota_id is distinct from p_reference_id)
+      or (p_kind='showcase_order' and nullif(v_attempt.metadata->>'product_id','')::uuid is distinct from p_reference_id)
+      or (p_kind='event_ticket' and nullif(v_attempt.metadata->>'event_id','')::uuid is distinct from p_reference_id) then raise exception 'CHECKOUT_REQUEST_ID_REUSED'; end if;
+    select * into strict v_account from kombax_payments.connected_accounts where id=v_attempt.connected_account_id;
+    if v_attempt.cuota_id is not null then select q.concepto into v_name from public.cuotas q where q.id=v_attempt.cuota_id;
+    elsif v_attempt.order_id is not null then
+      select o.seller_name,i.product_name,(e.fulfillment in('seller_shipping','seller_shipping_or_pickup')) into v_seller_name,v_name,v_collect_shipping
+      from kombax_payments.showcase_orders o left join kombax_payments.showcase_order_items i on i.order_id=o.id left join public.kombax_showcase_elementos e on e.id=i.product_id where o.id=v_attempt.order_id limit 1;
+    elsif v_attempt.event_ticket_order_id is not null then
+      select o.seller_name,e.nombre into v_seller_name,v_name from kombax_payments.event_ticket_orders o join public.kombax_eventos_publicos e on e.id=o.event_id where o.id=v_attempt.event_ticket_order_id;
+    end if;
+    return jsonb_build_object('attempt_id',v_attempt.id,'order_id',v_attempt.order_id,'event_ticket_order_id',v_attempt.event_ticket_order_id,'kind',v_attempt.kind,'status',v_attempt.status,
+      'stripe_checkout_session_id',v_attempt.stripe_checkout_session_id,'stripe_account_id',v_account.stripe_account_id,
+      'amount_minor',v_attempt.amount_minor,'seller_amount_minor',v_attempt.seller_amount_minor,'buyer_service_fee_minor',v_attempt.buyer_service_fee_minor,
+      'platform_percentage_fee_minor',v_attempt.platform_percentage_fee_minor,'platform_fee_minor',v_attempt.platform_fee_minor,'currency',lower(v_attempt.currency),
+      'ticket_quantity',coalesce(nullif(v_attempt.metadata->>'quantity','')::integer,1),'ticket_unit_amount_minor',nullif(v_attempt.metadata->>'ticket_unit_amount_minor','')::integer,
+      'name',coalesce(v_name,'Pago KOMBAX'),'seller_name',v_seller_name,'collect_shipping',v_collect_shipping);
+  end if;
+
+  if p_kind='club_fee' then
+    if not kombax_payments.can_pay_fee(p_actor_id,p_reference_id) then raise exception 'FEE_PAYMENT_DENIED'; end if;
+    select * into strict v_fee from public.cuotas where id=p_reference_id for update;
+    if v_fee.estado in('pagada','reembolsada','cancelada','anulada','exenta') then raise exception 'FEE_NOT_PAYABLE'; end if;
+    select * into strict v_account from kombax_payments.connected_accounts where subject_type='club' and subject_id=v_fee.club_id and status='active' and charges_enabled and payouts_enabled and configuration_compatible and charge_model='direct';
+    v_face:=round(v_fee.importe*100)::int;v_platform_pct:=kombax_payments.resolve_fee_minor('club_fee',v_face,'club',v_fee.club_id);v_amount:=v_face;v_total_platform:=v_platform_pct;
+    insert into kombax_payments.payment_attempts(request_id,kind,actor_user_id,connected_account_id,club_id,cuota_id,amount_minor,seller_amount_minor,buyer_service_fee_minor,platform_percentage_fee_minor,platform_fee_minor,currency,metadata)
+    values(p_request_id,p_kind,p_actor_id,v_account.id,v_fee.club_id,v_fee.id,v_amount,v_face,0,v_platform_pct,v_total_platform,'EUR',jsonb_build_object('concept',v_fee.concepto)) returning * into v_attempt;
+    update public.cuotas set estado='procesando',metodo_pago='stripe_checkout',actualizado_en=now() where id=v_fee.id;
+    return jsonb_build_object('attempt_id',v_attempt.id,'kind',p_kind,'amount_minor',v_amount,'seller_amount_minor',v_face,'buyer_service_fee_minor',0,'platform_percentage_fee_minor',v_platform_pct,'platform_fee_minor',v_total_platform,'currency','eur','name',v_fee.concepto,'stripe_account_id',v_account.stripe_account_id,'collect_shipping',false);
+
+  elsif p_kind='showcase_order' then
+    v_qty:=greatest(1,least(coalesce(p_quantity,1),100));
+    select * into strict v_item from public.kombax_showcase_elementos where id=p_reference_id and estado='publicado' and commerce_enabled for update;
+    if not kombax_commercial.provider_commerce_allowed_r64(v_item.marca_id) then raise exception 'SHOWCASE_COMMERCE_PLAN_OR_ACTIVATION_REQUIRED'; end if;
+    if v_item.precio_venta is null or v_item.precio_venta<=0 or (v_item.stock is not null and v_item.stock<v_qty) then raise exception 'PRODUCT_NOT_AVAILABLE'; end if;
+    select * into strict v_provider from public.kombax_showcase_marcas where id=v_item.marca_id and estado='publicada';
+    select * into strict v_account from kombax_payments.connected_accounts where subject_type='showcase_provider' and subject_id=v_provider.id and status='active' and charges_enabled and payouts_enabled and configuration_compatible and charge_model='direct';
+    v_face:=round(v_item.precio_venta*100)::int*v_qty;v_platform_pct:=kombax_payments.resolve_fee_minor('showcase',v_face,'showcase_provider',v_provider.id);v_amount:=v_face;v_total_platform:=v_platform_pct;
+    insert into kombax_payments.showcase_orders(order_number,buyer_user_id,seller_provider_id,seller_name,buyer_email,amount_total_minor,currency)
+    values('KX-'||to_char(clock_timestamp(),'YYYYMMDD')||'-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,8)),p_actor_id,v_provider.id,v_provider.nombre,(select u.email from auth.users u where u.id=p_actor_id),v_face,'EUR') returning * into v_order;
+    insert into kombax_payments.showcase_order_items(order_id,product_id,product_name,quantity,unit_amount_minor) values(v_order.id,v_item.id,v_item.nombre,v_qty,round(v_item.precio_venta*100)::int);
+    insert into kombax_payments.showcase_order_history(order_id,to_status,actor_user_id,source) values(v_order.id,'received',p_actor_id,'buyer');
+    insert into kombax_payments.payment_attempts(request_id,kind,actor_user_id,connected_account_id,order_id,amount_minor,seller_amount_minor,buyer_service_fee_minor,platform_percentage_fee_minor,platform_fee_minor,currency,metadata)
+    values(p_request_id,p_kind,p_actor_id,v_account.id,v_order.id,v_amount,v_face,0,v_platform_pct,v_total_platform,'EUR',jsonb_build_object('product_id',v_item.id,'seller',v_provider.nombre)) returning * into v_attempt;
+    v_collect_shipping:=v_item.fulfillment in('seller_shipping','seller_shipping_or_pickup');
+    return jsonb_build_object('attempt_id',v_attempt.id,'order_id',v_order.id,'kind',p_kind,'amount_minor',v_amount,'seller_amount_minor',v_face,'buyer_service_fee_minor',0,'platform_percentage_fee_minor',v_platform_pct,'platform_fee_minor',v_total_platform,'currency','eur','name',v_item.nombre,'seller_name',v_provider.nombre,'stripe_account_id',v_account.stripe_account_id,'collect_shipping',v_collect_shipping);
+
+  elsif p_kind='event_ticket' then
+    select * into strict v_event from public.kombax_eventos_publicos where id=p_reference_id for update;
+    if not v_event.ticketing_enabled or v_event.ticketing_mode<>'kombax' then raise exception 'EVENT_TICKETING_NOT_ENABLED'; end if;
+    if v_event.estado in('borrador','cancelado','finalizado') then raise exception 'EVENT_TICKET_NOT_ON_SALE'; end if;
+    if v_event.tickets_abren_en is not null and now()<v_event.tickets_abren_en then raise exception 'EVENT_TICKET_SALE_NOT_OPEN'; end if;
+    if v_event.tickets_cierran_en is not null and now()>v_event.tickets_cierran_en then raise exception 'EVENT_TICKET_SALE_CLOSED'; end if;
+    if v_event.ticket_price_minor is null or v_event.ticket_capacity is null then raise exception 'EVENT_TICKETING_CONFIGURATION_REQUIRED'; end if;
+    if v_event.ticket_capacity>coalesce((select (value#>>'{}')::integer from kombax_commercial.runtime_config_r64 where config_key='large_event_threshold'),1000) then raise exception 'EVENT_LARGE_EVENT_TERMS_REQUIRED'; end if;
+    v_qty:=greatest(1,least(coalesce(p_quantity,1),v_event.ticket_limit_per_order,20));
+    select coalesce(sum(o.quantity),0)::int into v_reserved from kombax_payments.event_ticket_orders o where o.event_id=v_event.id and (o.status='paid' or (o.status='pending_payment' and o.expires_at>now()));
+    if v_reserved+v_qty>v_event.ticket_capacity then raise exception 'EVENT_TICKETS_SOLD_OUT'; end if;
+    v_seller:=kombax_payments.event_seller_r625(v_event.id);
+    select * into strict v_account from kombax_payments.connected_accounts a where a.subject_type=v_seller->>'subject_type' and a.subject_id=(v_seller->>'subject_id')::uuid and a.status='active' and a.charges_enabled and a.payouts_enabled and a.configuration_compatible and a.charge_model='direct';
+    v_face:=v_event.ticket_price_minor*v_qty;v_buyer_fee:=kombax_commercial.ticket_buyer_fee_minor_r64()*v_qty;
+    v_platform_pct:=kombax_payments.resolve_fee_minor('event_ticket',v_face,v_seller->>'subject_type',(v_seller->>'subject_id')::uuid);
+    v_amount:=v_face+v_buyer_fee;v_total_platform:=v_buyer_fee+v_platform_pct;v_seller_name:=v_seller->>'seller_name';
+    insert into kombax_payments.event_ticket_orders(order_number,buyer_user_id,event_id,seller_subject_type,seller_subject_id,seller_name,quantity,unit_amount_minor,amount_total_minor,buyer_service_fee_minor,checkout_total_minor,currency,buyer_email)
+    values('KXT-'||to_char(clock_timestamp(),'YYYYMMDD')||'-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,8)),p_actor_id,v_event.id,v_seller->>'subject_type',(v_seller->>'subject_id')::uuid,v_seller_name,v_qty,v_event.ticket_price_minor,v_face,v_buyer_fee,v_amount,v_event.ticket_currency,(select u.email from auth.users u where u.id=p_actor_id)) returning * into v_ticket_order;
+    insert into kombax_payments.event_ticket_order_history(order_id,to_status,actor_user_id,source) values(v_ticket_order.id,'pending_payment',p_actor_id,'buyer');
+    insert into kombax_payments.payment_attempts(request_id,kind,actor_user_id,connected_account_id,event_ticket_order_id,amount_minor,seller_amount_minor,buyer_service_fee_minor,platform_percentage_fee_minor,platform_fee_minor,currency,metadata)
+    values(p_request_id,p_kind,p_actor_id,v_account.id,v_ticket_order.id,v_amount,v_face,v_buyer_fee,v_platform_pct,v_total_platform,v_event.ticket_currency,
+      jsonb_build_object('event_id',v_event.id,'ticket_order_id',v_ticket_order.id,'quantity',v_qty,'ticket_unit_amount_minor',v_event.ticket_price_minor,'seller',v_seller_name)) returning * into v_attempt;
+    return jsonb_build_object('attempt_id',v_attempt.id,'event_ticket_order_id',v_ticket_order.id,'kind',p_kind,'amount_minor',v_amount,'seller_amount_minor',v_face,
+      'buyer_service_fee_minor',v_buyer_fee,'platform_percentage_fee_minor',v_platform_pct,'platform_fee_minor',v_total_platform,'ticket_quantity',v_qty,
+      'ticket_unit_amount_minor',v_event.ticket_price_minor,'currency',lower(v_event.ticket_currency),'name',v_event.nombre,'seller_name',v_seller_name,'stripe_account_id',v_account.stripe_account_id,'collect_shipping',false);
+  else raise exception 'CHECKOUT_KIND_INVALID'; end if;
+end $function$;
+CREATE OR REPLACE FUNCTION public.app_stripe_checkout_prepare_ticket_category_r266(p_actor_id uuid, p_event_id uuid, p_category_id uuid, p_quantity integer, p_request_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+ v_category public.kombax_event_ticket_categories_r265%ROWTYPE;
+ v_existing kombax_payments.payment_attempts%ROWTYPE;
+ v_order kombax_payments.event_ticket_orders%ROWTYPE;
+ v_prepared jsonb;
+ v_reserved int;v_qty int;v_face int;v_buyer_fee int;v_platform_percentage int;v_platform_total int;v_payment_total int;v_seller jsonb;
+ v_name text;
+BEGIN
+ IF p_actor_id IS NULL OR p_event_id IS NULL OR p_category_id IS NULL OR p_request_id IS NULL OR p_quantity IS NULL OR p_quantity NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'TIER_CHECKOUT_REQUEST_INVALID';END IF;
+ SELECT * INTO v_existing FROM kombax_payments.payment_attempts WHERE actor_user_id=p_actor_id AND request_id=p_request_id FOR UPDATE;
+ IF FOUND THEN
+  IF v_existing.kind<>'event_ticket' OR (v_existing.metadata->>'event_id')::uuid IS DISTINCT FROM p_event_id
+    OR (v_existing.metadata->>'ticket_category_id')::uuid IS DISTINCT FROM p_category_id THEN RAISE EXCEPTION 'TIER_CHECKOUT_REQUEST_ID_REUSED';END IF;
+  RETURN public.app_stripe_checkout_prepare_internal_v259(p_actor_id,'event_ticket',p_event_id,p_quantity,p_request_id)
+   ||jsonb_build_object('ticket_category_id',p_category_id);
+ END IF;
+ -- Uses the existing authenticated-buyer gate in the Stripe Edge Function; all price/stock operations happen in this transaction.
+ v_prepared:=public.app_stripe_checkout_prepare_internal_v259(p_actor_id,'event_ticket',p_event_id,p_quantity,p_request_id);
+ SELECT * INTO v_order FROM kombax_payments.event_ticket_orders
+  WHERE id=(v_prepared->>'event_ticket_order_id')::uuid AND buyer_user_id=p_actor_id FOR UPDATE;
+ IF v_order.id IS NULL OR v_order.status<>'pending_payment' THEN RAISE EXCEPTION 'TIER_CHECKOUT_ORDER_NOT_PENDING';END IF;
+ v_qty:=v_order.quantity;
+ SELECT * INTO v_category FROM public.kombax_event_ticket_categories_r265 WHERE id=p_category_id AND event_id=p_event_id FOR UPDATE;
+ IF v_category.id IS NULL OR v_category.is_active IS DISTINCT FROM true OR v_category.checkout_enabled IS DISTINCT FROM true THEN RAISE EXCEPTION 'TIER_CHECKOUT_CATEGORY_NOT_ON_SALE';END IF;
+ IF v_category.unit_price_minor<50 THEN RAISE EXCEPTION 'TIER_CHECKOUT_FREE_TICKETS_NOT_SUPPORTED';END IF;
+ SELECT coalesce(sum(o.quantity),0)::int INTO v_reserved FROM kombax_payments.event_ticket_orders o
+ WHERE o.event_id=p_event_id AND o.ticket_category_id=p_category_id
+ AND (o.status='paid' OR (o.status='pending_payment' AND o.expires_at>now()));
+ IF v_reserved+v_qty>v_category.capacity THEN RAISE EXCEPTION 'TIER_CHECKOUT_CATEGORY_SOLD_OUT';END IF;
+ v_face:=v_category.unit_price_minor*v_qty;
+ v_buyer_fee:=kombax_commercial.ticket_buyer_fee_minor_r64()*v_qty;
+ v_seller:=kombax_payments.event_seller_r625(p_event_id);
+ v_platform_percentage:=kombax_payments.resolve_fee_minor('event_ticket',v_face,v_seller->>'subject_type',(v_seller->>'subject_id')::uuid);
+ v_platform_total:=v_buyer_fee+v_platform_percentage;
+ v_payment_total:=v_face+v_buyer_fee;
+ SELECT nombre INTO v_name FROM public.kombax_eventos_publicos WHERE id=p_event_id;
+ UPDATE kombax_payments.event_ticket_orders SET
+  ticket_category_id=v_category.id,ticket_tier_name=v_category.label,
+  ticket_tier_color=v_category.color,ticket_tier_entry_point=v_category.entry_point,
+  ticket_tier_instructions=v_category.instructions,ticket_tier_description=v_category.description,
+  unit_amount_minor=v_category.unit_price_minor,amount_total_minor=v_face,
+  buyer_service_fee_minor=v_buyer_fee,checkout_total_minor=v_payment_total,updated_at=now()
+ WHERE id=v_order.id;
+ UPDATE kombax_payments.payment_attempts SET
+  amount_minor=v_payment_total,seller_amount_minor=v_face,buyer_service_fee_minor=v_buyer_fee,
+  platform_percentage_fee_minor=v_platform_percentage,platform_fee_minor=v_platform_total,
+  metadata=metadata||jsonb_build_object('ticket_category_id',v_category.id,'ticket_category_label',v_category.label,'ticket_unit_amount_minor',v_category.unit_price_minor),
+  updated_at=now()
+ WHERE id=(v_prepared->>'attempt_id')::uuid;
+ RETURN v_prepared||jsonb_build_object(
+  'ticket_category_id',v_category.id,'ticket_category_label',v_category.label,
+  'ticket_quantity',v_qty,'ticket_unit_amount_minor',v_category.unit_price_minor,
+  'seller_amount_minor',v_face,'buyer_service_fee_minor',v_buyer_fee,
+  'platform_percentage_fee_minor',v_platform_percentage,'platform_fee_minor',v_platform_total,
+  'amount_minor',v_payment_total,'name',coalesce(v_name,'KOMBAX Events')||' · '||v_category.label);
+END $function$;
+CREATE OR REPLACE FUNCTION public.app_kombax_event_ticketing_mutate_r6253(p_event_id uuid, p_payload jsonb, p_request_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare v_mode text:=lower(coalesce(nullif(p_payload->>'mode',''),'none'));v_result jsonb;v_org jsonb;
+begin
+  if auth.uid() is null or not public.app_kombax_evento_puede_gestionar_v160(p_event_id) then raise exception 'EVENT_MANAGE_REQUIRED'; end if;
+  if v_mode='kombax' then
+    if not kombax_commercial.event_ticketing_active_r628(p_event_id) then raise exception 'EVENT_TICKETING_ADDON_REQUIRED'; end if;
+    if not kombax_commercial.event_contracts_ready_r628(p_event_id) then raise exception 'EVENT_TICKETING_CONTRACTS_REQUIRED'; end if;
+    v_org:=kombax_compliance.organizer_status_r630(p_event_id); if not coalesce((v_org->>'verified')::boolean,false) then raise exception 'EVENT_ORGANIZER_VERIFICATION_REQUIRED'; end if;
+    if not kombax_compliance.event_compliance_ready_r630(p_event_id) then raise exception 'EVENT_COMPLIANCE_REQUIRED'; end if;
+  end if;
+  v_result:=public.app_kombax_event_ticketing_mutate_r6253_pre_commercial_r628(p_event_id,p_payload,p_request_id);
+  return v_result||jsonb_build_object('commercial',public.app_kombax_event_commercial_status_r628(p_event_id));
+end $function$;
+create trigger kx_free_event_guard_v1 before update of ticketing_enabled,ticketing_mode,tickets_url,aforo on public.kombax_eventos_publicos for each row execute function kx_free_event_private.guard_event();
+revoke all on function kombax_commercial.event_ticketing_active_r628(uuid),public.app_stripe_checkout_prepare_internal_v259(uuid,text,uuid,integer,uuid),public.app_stripe_checkout_prepare_ticket_category_r266(uuid,uuid,uuid,integer,uuid),public.app_kx_event_bind_attempt_mode_v1(uuid,uuid,uuid,uuid,integer,text,boolean),public.app_kx_event_attach_attempt_v1(uuid,uuid,text,boolean,text,text,bigint) from public,anon,authenticated;
+grant execute on function kombax_commercial.event_ticketing_active_r628(uuid),public.app_stripe_checkout_prepare_internal_v259(uuid,text,uuid,integer,uuid),public.app_stripe_checkout_prepare_ticket_category_r266(uuid,uuid,uuid,integer,uuid),public.app_kx_event_bind_attempt_mode_v1(uuid,uuid,uuid,uuid,integer,text,boolean),public.app_kx_event_attach_attempt_v1(uuid,uuid,text,boolean,text,text,bigint) to service_role;
+revoke all on function public.app_kombax_event_commercial_status_r628(uuid),public.app_kombax_event_ticketing_mutate_r6253(uuid,jsonb,uuid) from public,anon;
+grant execute on function public.app_kombax_event_commercial_status_r628(uuid),public.app_kombax_event_ticketing_mutate_r6253(uuid,jsonb,uuid) to authenticated;
